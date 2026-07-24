@@ -1,0 +1,39 @@
+# params/samples.yml
+# -----------------------------------------------------------------------------
+# Single source of truth for the spatial-embryo standard-workflow pipeline.
+#
+# Data: Sampath Kumar et al. (2023) Nat Genet, "Spatial transcriptomic maps of
+# whole mouse embryos" (Slide-seqV2). Whole-embryo WT sections, E9.5.
+# Source: CZ CELLxGENE (analysis-ready .h5ad).
+#
+# These three E9.5 slices are BIOLOGICAL REPLICATES -- confirmed distinct
+# embryos via donor_id (mouse004 / mouse003 / mouse002). One section per embryo.
+# Slices are NOT merged; each is processed independently through Phase 1.
+#
+# QC thresholds are NOT set here. They live in phase1/nextflow.config:
+#   - global defaults        -> params.defaults { ... }
+#   - per-slice overrides     -> params.samples { <slice_id> { ... } }
+# (Set them after inspecting the QC-pass plots.)
+# -----------------------------------------------------------------------------
+
+samples:
+  - id:        E9_5_rep1_201112_02
+    puck_id:   "201112_02"
+    donor_id:  mouse004
+    timepoint: E9.5
+    replicate: rep1
+    genotype:  WT
+
+  - id:        E9_5_rep2_201104_39
+    puck_id:   "201104_39"
+    donor_id:  mouse003
+    timepoint: E9.5
+    replicate: rep2
+    genotype:  WT
+
+  - id:        E9_5_rep3_201104_31
+    puck_id:   "201104_31"
+    donor_id:  mouse002
+    timepoint: E9.5
+    replicate: rep3
+    genotype:  WT

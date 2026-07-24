@@ -1,0 +1,71 @@
+# =============================================================================
+# .gitignore — spatial-embryo
+# =============================================================================
+
+# ── Nextflow ─────────────────────────────────────────────────────────────────
+work/
+.nextflow/
+.nextflow.log*
+.nextflow.pid
+report*.html
+timeline*.html
+trace*.txt
+dag*.html
+
+# ── Pipeline outputs ─────────────────────────────────────────────────────────
+# Results are reproducible from the pipeline; don't version them.
+results/
+*/results/
+
+# ── Raw data ─────────────────────────────────────────────────────────────────
+# .h5ad slices are large and publicly available from CZ CELLxGENE.
+# See README for download instructions; never commit them.
+raw_data/
+data/
+*.h5ad
+*.h5seurat
+*.h5
+
+# ── R / Seurat objects ───────────────────────────────────────────────────────
+*.rds
+*.RData
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+
+# ── Generated figures & tables ───────────────────────────────────────────────
+# (Keep these out unless a specific figure is deliberately committed.)
+*.pdf
+*.png
+*.csv
+!params/*.csv          # allow small curated inputs if any
+
+# ── Python (if/when a Python arm is added) ───────────────────────────────────
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ── Docker / build ───────────────────────────────────────────────────────────
+build.log
+
+# ── OS / editor cruft ────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# ── Archives ─────────────────────────────────────────────────────────────────
+*.zip
+*.tar
+*.tar.gz
